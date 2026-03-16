@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/webp" href="img/favicon-calc.webp">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+    <title>Calculadora de Juros Abusivos</title>
+</head>
+
+<body>
+    <div class="calculator">
+        <h1><b>Calculadora de Juros Abusivos</b></h1>
+        <p class="info">
+            Os valores são <b>estimativas baseadas em taxas divulgadas pelo <a href="https://www3.bcb.gov.br"
+                    target="_blank" rel="noopener noreferrer">BACEN</a>.</b> <br> <br>A caracterização de juros abusivos
+            em um contrato depende de análise individual e outros fatores. Para análise jurídica detalhada, <b>fale com um especialista.</b><br><br>As taxas médias utilizadas nesta calculadora são apenas para fins ilustrativos
+            e podem não refletir as taxas atuais exatas para sua operação específica.
+        </p>
+
+        <div class="input-group">
+            <div>
+                <label for="valorContratado"><b>Valor Contratado:</b></label>
+                <input type="text" id="valorContratado" placeholder="Ex: 10.000,00"
+                    oninput="formatarInputMonetario(this)">
+
+                <label for="valorParcela"><b>Valor da Parcela:</b></label>
+                <input type="text" id="valorParcela" placeholder="Ex: 500,00" oninput="formatarInputMonetario(this)">
+            </div>
+            <div>
+                <label for="numParcelas"><b>Nº de Parcelas:</b></label>
+                <input type="number" id="numParcelas" placeholder="Ex: 24">
+
+                <label for="tipoCliente"><b>Operação:</b></label>
+                <select id="tipoCliente">
+                    <option value="juridica">Pessoa Jurídica (~1.50% a.m.)</option>
+                    <option value="fisica">Pessoa Física (~2.35% a.m.)</option>
+                </select>
+            </div>
+        </div>
+
+        <button onclick="calcularJuros()">Calcular Juros</button>
+
+        <div class="result" id="resultado">
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
